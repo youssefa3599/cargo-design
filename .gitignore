@@ -1,0 +1,13 @@
+# Node modules
+node_modules/
+
+# Next.js build
+.next/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

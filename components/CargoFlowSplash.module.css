@@ -1,0 +1,464 @@
+/* ========================================
+   COOL FONT OPTIONS
+   Uncomment the one you want to use
+   ======================================== */
+
+/* OPTION 1: Audiowide - Cyber/Tech (ACTIVE) */
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+/* OPTION 2: Teko - Tall Futuristic */
+/* @import url('https://fonts.googleapis.com/css2?family=Teko:wght@700&display=swap'); */
+
+/* OPTION 3: Rajdhani - Geometric Sci-Fi */
+/* @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap'); */
+
+/* OPTION 4: Saira Condensed - Heavy Industrial */
+/* @import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@900&display=swap'); */
+
+/* OPTION 5: Bungee - Neon Sign */
+/* @import url('https://fonts.googleapis.com/css2?family=Bungee&display=swap'); */
+
+/* OPTION 6: Orbitron - Space Age */
+/* @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap'); */
+
+/* OPTION 7: Exo 2 - Ultra Modern */
+/* @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@900&display=swap'); */
+
+/* OPTION 8: Russo One - Bold Rounded */
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000000;
+  font-family: 'Russo One', sans-serif;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.gradientOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 1200px;
+  padding: 2rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.contentShow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ========================================
+   TITLE STYLING - CRYSTAL CLEAR
+   ======================================== */
+.titleWrapper {
+  position: relative;
+  margin-bottom: 2rem;
+  perspective: 2000px;
+}
+
+/* ===== REPLACE .title BLOCK ===== */
+.title {
+  font-family: 'Audiowide', cursive;
+  font-size: clamp(5rem, 15vw, 14rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 3;
+  
+  /* CRITICAL: REMOVED text-shadow (CAUSES BLACK EDGES) */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.15);
+  
+  background: linear-gradient(135deg, 
+    #60a5fa 0%, 
+    #a78bfa 25%, 
+    #ec4899 50%, 
+    #f59e0b 75%, 
+    #60a5fa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  animation: gradientFlow 8s ease infinite;
+}
+
+/* ===== REPLACE .subtitle BLOCK (NOW IDENTICAL TO .title) ===== */
+.subtitle {
+  font-family: 'Audiowide', cursive;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 3;
+  
+  /* CRITICAL: REMOVED text-shadow (CAUSES BLACK EDGES) */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.15);
+  
+  /* IDENTICAL GRADIENT TO .title */
+  background: linear-gradient(135deg, 
+    #60a5fa 0%, 
+    #a78bfa 25%, 
+    #ec4899 50%, 
+    #f59e0b 75%, 
+    #60a5fa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* REMOVED subtitleFloat - MATCHES .title EXACTLY */
+  animation: gradientFlow 8s ease infinite;
+}
+.titleGlow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Audiowide', cursive;
+  font-size: clamp(5rem, 15vw, 14rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, #60a5fa, #a78bfa, #ec4899, #f59e0b, #60a5fa);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s ease infinite;
+  z-index: 1;
+  filter: blur(8px);   /* REDUCED FROM 20px */
+  opacity: 0.3;        /* REDUCED FROM 0.6 */
+}
+
+/* ========================================
+   SUBTITLE STYLING - MATCHES TITLE EXACTLY
+   ======================================== */
+.subtitleWrapper {
+  position: relative;
+  margin-bottom: 3rem;
+  perspective: 2000px;
+}
+
+.subtitle {
+  font-family: 'Audiowide', cursive;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 3;
+  
+  /* CRITICAL TEXT CLARITY FIXES */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.15);
+ 
+  
+  /* UNIFIED GRADIENT - NOW MATCHES TITLE */
+  background: linear-gradient(135deg, 
+    #60a5fa 0%, 
+    #a78bfa 25%, 
+    #ec4899 50%, 
+    #f59e0b 75%, 
+    #60a5fa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* REMOVED BLURRING DROP-SHADOW FILTER */
+  animation: gradientFlow 8s ease infinite, subtitleFloat 5s ease-in-out infinite;
+}
+
+.subtitleGlow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Audiowide', cursive;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, #60a5fa, #a78bfa, #ec4899, #f59e0b, #60a5fa);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s ease infinite;
+  z-index: 1;
+  filter: blur(10px);  /* REDUCED FROM 25px */
+  opacity: 0.25;       /* REDUCED FROM 0.5 */
+}
+
+/* ========================================
+   LETTERS - GSAP CONTROLLED
+   ======================================== */
+.letter {
+  display: inline-block;
+  margin: 0 0.05em;
+  will-change: transform, opacity;
+  transition: transform 0.15s ease-out;
+  cursor: pointer;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes subtitleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ========================================
+   TAGLINE
+   ======================================== */
+.tagline {
+  font-family: 'Russo One', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-bottom: 4rem;
+  animation: fadeInScale 1s ease-out 2s forwards, taglineGlow 3s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes taglineGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(96, 165, 250, 0.5),
+                 0 0 40px rgba(168, 85, 247, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(96, 165, 250, 0.8),
+                 0 0 60px rgba(168, 85, 247, 0.5),
+                 0 0 90px rgba(236, 72, 153, 0.3);
+  }
+}
+
+/* ========================================
+   LOADING BAR
+   ======================================== */
+.loadingContainer {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: visible;
+  margin: 0 auto;
+  animation: fadeInScale 1s ease-out 2.5s forwards;
+  opacity: 0;
+  box-shadow: 0 0 40px rgba(96, 165, 250, 0.4),
+              inset 0 0 20px rgba(96, 165, 250, 0.2);
+}
+
+.loadingBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    #3b82f6 0%, 
+    #8b5cf6 25%, 
+    #ec4899 50%, 
+    #f59e0b 75%, 
+    #3b82f6 100%);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  animation: loading 6s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+             loadingShine 2s linear infinite;
+  box-shadow: 0 0 40px rgba(59, 130, 246, 1), 
+              0 0 80px rgba(168, 85, 247, 0.8),
+              0 0 120px rgba(236, 72, 153, 0.6);
+  position: relative;
+}
+
+.loadingGlow {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 0%;
+  height: calc(100% + 10px);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  border-radius: 10px;
+  filter: blur(15px);
+  animation: loading 6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes loading {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes loadingShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* ========================================
+   FLOATING PARTICLES
+   ======================================== */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #60a5fa, transparent);
+  border-radius: 50%;
+  animation: particleRise linear infinite;
+  box-shadow: 0 0 15px rgba(96, 165, 250, 1),
+              0 0 30px rgba(96, 165, 250, 0.6);
+}
+
+@keyframes particleRise {
+  0% {
+    bottom: -10px;
+    opacity: 0;
+    transform: scale(0);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 110vh;
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* ========================================
+   UTILITY ANIMATIONS
+   ======================================== */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  .content {
+    padding: 1rem;
+  }
+  
+  .title {
+    letter-spacing: 0.08em;
+  }
+  
+  .subtitle {
+    letter-spacing: 0.1em;
+  }
+  
+  .tagline {
+    letter-spacing: 0.3em;
+  }
+}
+
+/* ========================================
+   FONT REFERENCE GUIDE
+   ======================================== */
+/*
+To change fonts:
+1. Uncomment your chosen font import at the top
+2. Change 'Audiowide' to your font name in:
+   - .title (line 66)
+   - .titleGlow (line 88)
+   - .subtitle (line 117)
+   - .subtitleGlow (line 141)
+
+FONT OPTIONS:
+- Audiowide: Cyber/tech, modern, clean
+- Teko: Tall, condensed, futuristic
+- Rajdhani: Geometric, sci-fi
+- Saira Condensed: Heavy, industrial
+- Bungee: Neon sign, retro-futuristic
+- Orbitron: Classic space age
+- Exo 2: Ultra modern, sleek
+- Russo One: Bold, rounded
+*/

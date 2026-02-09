@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1770063989057" clover="3.2.0">
+  <project timestamp="1770063989057" name="All files">
+    <metrics statements="96" coveredstatements="22" conditionals="39" coveredconditionals="20" methods="22" coveredmethods="6" elements="157" coveredelements="48" complexity="0" loc="96" ncloc="96" packages="1" files="6" classes="6"/>
+    <file name="CTASection.tsx" path="C:\Users\youss\Downloads\cargo-tracking-landing\components\CTASection.tsx">
+      <metrics statements="8" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <line num="3" count="0" type="stmt"/>
+      <line num="4" count="0" type="stmt"/>
+      <line num="5" count="0" type="stmt"/>
+      <line num="7" count="0" type="stmt"/>
+      <line num="8" count="0" type="stmt"/>
+      <line num="9" count="0" type="stmt"/>
+      <line num="14" count="0" type="stmt"/>
+      <line num="15" count="0" type="stmt"/>
+    </file>
+    <file name="FeaturesSection.tsx" path="C:\Users\youss\Downloads\cargo-tracking-landing\components\FeaturesSection.tsx">
+      <metrics statements="15" coveredstatements="0" conditionals="6" coveredconditionals="0" methods="3" coveredmethods="0"/>
+      <line num="3" count="0" type="stmt"/>
+      <line num="4" count="0" type="stmt"/>
+      <line num="5" count="0" type="stmt"/>
+      <line num="15" count="0" type="stmt"/>
+      <line num="40" count="0" type="stmt"/>
+      <line num="52" count="0" type="stmt"/>
+      <line num="79" count="0" type="stmt"/>
+      <line num="143" count="0" type="stmt"/>
+      <line num="144" count="0" type="stmt"/>
+      <line num="145" count="0" type="stmt"/>
+      <line num="147" count="0" type="stmt"/>
+      <line num="152" count="0" type="stmt"/>
+      <line num="153" count="0" type="stmt"/>
+      <line num="154" count="0" type="stmt"/>
+      <line num="257" count="0" type="stmt"/>
+    </file>
+    <file name="HeroSection.tsx" path="C:\Users\youss\Downloads\cargo-tracking-landing\components\HeroSection.tsx">
+      <metrics statements="22" coveredstatements="22" conditionals="20" coveredconditionals="20" methods="6" coveredmethods="6"/>
+      <line num="3" count="2" type="stmt"/>
+      <line num="4" count="2" type="stmt"/>
+      <line num="5" count="2" type="stmt"/>
+      <line num="7" count="70" type="stmt"/>
+      <line num="8" count="87" type="stmt"/>
+      <line num="9" count="86" type="stmt"/>
+      <line num="11" count="86" type="stmt"/>
+      <line num="13" count="58" type="stmt"/>
+      <line num="14" count="58" type="stmt"/>
+      <line num="17" count="86" type="stmt"/>
+      <line num="22" count="86" type="stmt"/>
+      <line num="23" count="86" type="stmt"/>
+      <line num="24" count="86" type="stmt"/>
+      <line num="123" count="86" type="stmt"/>
+      <line num="124" count="86" type="stmt"/>
+      <line num="125" count="86" type="stmt"/>
+      <line num="127" count="86" type="cond" truecount="2" falsecount="0"/>
+      <line num="243" count="86" type="stmt"/>
+      <line num="244" count="86" type="stmt"/>
+      <line num="245" count="86" type="stmt"/>
+      <line num="247" count="86" type="stmt"/>
+      <line num="248" count="86" type="stmt"/>
+    </file>
+    <file name="ServicesSection.tsx" path="C:\Users\youss\Downloads\cargo-tracking-landing\components\ServicesSection.tsx">
+      <metrics statements="18" coveredstatements="0" conditionals="2" coveredconditionals="0" methods="3" coveredmethods="0"/>
+      <line num="3" count="0" type="stmt"/>
+      <line num="4" count="0" type="stmt"/>
+      <line num="5" count="0" type="stmt"/>
+      <line num="14" count="0" type="stmt"/>
+      <line num="60" count="0" type="stmt"/>
+      <line num="61" count="0" type="stmt"/>
+      <line num="64" count="0" type="stmt"/>
+      <line num="70" count="0" type="stmt"/>
+      <line num="150" count="0" type="stmt"/>
+      <line num="151" count="0" type="stmt"/>
+      <line num="152" count="0" type="stmt"/>
+      <line num="158" count="0" type="stmt"/>
+      <line num="159" count="0" type="stmt"/>
+      <line num="160" count="0" type="stmt"/>
+      <line num="161" count="0" type="stmt"/>
+      <line num="162" count="0" type="stmt"/>
+      <line num="163" count="0" type="stmt"/>
+      <line num="228" count="0" type="stmt"/>
+    </file>
+    <file name="StatsSection.tsx" path="C:\Users\youss\Downloads\cargo-tracking-landing\components\StatsSection.tsx">
+      <metrics statements="18" coveredstatements="0" conditionals="6" coveredconditionals="0" methods="5" coveredmethods="0"/>
+      <line num="3" count="0" type="stmt"/>
+      <line num="4" count="0" type="stmt"/>
+      <line num="5" count="0" type="stmt"/>
+      <line num="15" count="0" type="stmt"/>
+      <line num="16" count="0" type="stmt"/>
+      <line num="17" count="0" type="stmt"/>
+      <line num="19" count="0" type="stmt"/>
+      <line num="20" count="0" type="cond" truecount="0" falsecount="2"/>
+      <line num="21" count="0" type="stmt"/>
+      <line num="22" count="0" type="stmt"/>
+      <line num="24" count="0" type="stmt"/>
+      <line num="25" count="0" type="stmt"/>
+      <line num="26" count="0" type="cond" truecount="0" falsecount="2"/>
+      <line num="27" count="0" type="stmt"/>
+      <line num="28" count="0" type="stmt"/>
+      <line num="30" count="0" type="stmt"/>
+      <line num="34" count="0" type="stmt"/>
+      <line num="55" count="0" type="stmt"/>
+    </file>
+    <file name="TrackingDemo.tsx" path="C:\Users\youss\Downloads\cargo-tracking-landing\components\TrackingDemo.tsx">
+      <metrics statements="15" coveredstatements="0" conditionals="5" coveredconditionals="0" methods="4" coveredmethods="0"/>
+      <line num="3" count="0" type="stmt"/>
+      <line num="4" count="0" type="stmt"/>
+      <line num="5" count="0" type="stmt"/>
+      <line num="7" count="0" type="stmt"/>
+      <line num="8" count="0" type="stmt"/>
+      <line num="9" count="0" type="stmt"/>
+      <line num="11" count="0" type="stmt"/>
+      <line num="16" count="0" type="stmt"/>
+      <line num="17" count="0" type="stmt"/>
+      <line num="18" count="0" type="stmt"/>
+      <line num="19" count="0" type="stmt"/>
+      <line num="21" count="0" type="stmt"/>
+      <line num="165" count="0" type="stmt"/>
+      <line num="173" count="0" type="stmt"/>
+      <line num="174" count="0" type="stmt"/>
+    </file>
+  </project>
+</coverage>

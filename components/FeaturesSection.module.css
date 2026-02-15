@@ -1,168 +1,177 @@
-/* FeaturesSection.module.css - SQUARE LOTTIE ANIMATIONS */
+/* FeaturesSection.module.css — LUXURY EDITORIAL */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syncopate:wght@400;700&display=swap');
 
-/* ============================================
-   SECTION CONTAINER
-   ============================================ */
 .features {
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dim: rgba(201, 168, 76, 0.18);
+  --gold-glow: rgba(201, 168, 76, 0.08);
+  --white: #ffffff;
+  --white-60: rgba(255, 255, 255, 0.60);
+  --white-30: rgba(255, 255, 255, 0.30);
+  --white-10: rgba(255, 255, 255, 0.10);
+  --white-05: rgba(255, 255, 255, 0.05);
+  --black: #000000;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.02);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-label: 'Syncopate', 'Courier New', monospace;
+
   position: relative;
-  padding: 8rem 0;
+  padding: 10rem 0 12rem;
   overflow: hidden;
   background: #000000;
   min-height: 100vh;
 }
 
-/* ============================================
-   CONTAINER
-   ============================================ */
+.features::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .container {
-  max-width: 1400px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 3rem;
   position: relative;
   z-index: 2;
 }
 
-/* ============================================
-   HEADER SECTION
-   ============================================ */
 .header {
   text-align: center;
-  margin-bottom: 5rem;
+  margin-bottom: 7rem;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 2rem;
-  position: relative;
-  overflow: hidden;
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
 }
 
 .badgeDot {
-  width: 8px;
-  height: 8px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  width: 5px;
+  height: 5px;
+  background: #C9A84C;
   border-radius: 50%;
   display: block;
+  flex-shrink: 0;
 }
 
 .badgeGlow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgba(102, 126, 234, 0.2), transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .badgeText {
+  font-family: 'Syncopate', 'Courier New', monospace;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.60);
   position: relative;
   z-index: 1;
 }
 
 .title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-  color: white;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 2rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
 }
 
 .titleAccent {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: inline-block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  color: #C9A84C;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #C9A84C;
+  background-clip: unset;
+  display: inline;
 }
 
 .subtitle {
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.6);
-  max-width: 600px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.60);
+  max-width: 420px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
 }
 
 .decorativeLine {
-  width: 100px;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #667eea, transparent);
-  margin: 2rem auto 0;
-  border-radius: 2px;
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(180deg, transparent, #C9A84C, transparent);
+  margin: 2.5rem auto 0;
+  border-radius: 0;
 }
 
-/* ============================================
-   GRID LAYOUT
-   ============================================ */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2.5rem;
-  margin-top: 4rem;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2px;
+  margin-top: 5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* ============================================
-   FEATURE CARDS
-   ============================================ */
 .featureCard {
   position: relative;
-  padding: 3rem 2rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
+  padding: 3.5rem 2.5rem 3rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  backdrop-filter: blur(10px);
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+  backdrop-filter: none;
 }
 
-/* ============================================
-   GRADIENT BORDER EFFECT
-   ============================================ */
+.featureCard:last-child {
+  border-right: none;
+}
+
 .gradientBorder {
   position: absolute;
-  inset: -2px;
-  border-radius: 24px;
-  padding: 2px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 0;
+  padding: 0;
+  -webkit-mask: none;
+  mask: none;
   pointer-events: none;
   opacity: 0;
 }
 
-/* ============================================
-   SHIMMER EFFECT
-   ============================================ */
 .shimmerEffect {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
   pointer-events: none;
 }
 
-/* ============================================
-   PARTICLES
-   ============================================ */
 .particles {
   position: absolute;
   inset: 0;
@@ -180,27 +189,52 @@
   filter: blur(1px);
 }
 
-/* ============================================
-   GLOW SPHERE
-   ============================================ */
 .glowSphere {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 300px;
-  height: 300px;
+  width: 320px;
+  height: 320px;
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(60px);
+  filter: blur(80px);
 }
 
-/* ============================================
-   🔥 LARGE SQUARE LOTTIE ANIMATION 🔥
-   ============================================ */
+/* Pulsing ring for video playing state */
+.pulsingRing {
+  position: absolute;
+  inset: -2px;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Enhanced shimmer effects when video plays */
+.featureCard.cardShining[data-color="turquoise"] {
+  box-shadow: 
+    0 0 40px rgba(6, 182, 212, 0.3),
+    0 0 80px rgba(6, 182, 212, 0.15),
+    inset 0 0 60px rgba(6, 182, 212, 0.08);
+}
+
+.featureCard.cardShining[data-color="yellow"] {
+  box-shadow: 
+    0 0 40px rgba(234, 179, 8, 0.3),
+    0 0 80px rgba(234, 179, 8, 0.15),
+    inset 0 0 60px rgba(234, 179, 8, 0.08);
+}
+
+.featureCard.cardShining[data-color="blue"] {
+  box-shadow: 
+    0 0 40px rgba(59, 130, 246, 0.3),
+    0 0 80px rgba(59, 130, 246, 0.15),
+    inset 0 0 60px rgba(59, 130, 246, 0.08);
+}
+
 .lottieContainer {
-  width: 280px;   /* BIG SQUARE SIZE */
-  height: 280px;  /* BIG SQUARE SIZE */
+  width: 260px;
+  height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -210,7 +244,7 @@
 }
 
 .lottieContainer:hover {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .lottieContainer svg {
@@ -218,12 +252,9 @@
   height: 100% !important;
 }
 
-/* ============================================
-   ICON WRAPPER & BACKGROUND - SQUARE
-   ============================================ */
 .iconWrapper {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -231,128 +262,133 @@
 }
 
 .iconBackground {
-  width: 300px;   /* SQUARE CONTAINER */
-  height: 300px;  /* SQUARE CONTAINER */
-  border-radius: 16px; /* Slightly rounded corners for square look */
+  width: 280px;
+  height: 280px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.02); /* Subtle background */
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* ============================================
-   REMOVED: Orbital Rings (not needed for square design)
-   ============================================ */
-
-/* ============================================
-   FEATURE NUMBER
-   ============================================ */
 .numberWrapper {
   position: relative;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 .featureNumber {
   display: inline-block;
-  font-size: 0.875rem;
-  font-weight: 700;
-  padding: 0.5rem 1rem;
-  border-radius: 12px;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-family: 'Syncopate', 'Courier New', monospace;
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  padding: 0;
+  border-radius: 0;
   position: relative;
   z-index: 1;
+  text-transform: uppercase;
 }
 
 .numberUnderline {
   position: absolute;
-  bottom: 0;
+  bottom: -4px;
   left: 0;
-  height: 2px;
-  border-radius: 2px;
+  height: 1px;
+  border-radius: 0;
   transform-origin: left;
+  opacity: 0.5;
 }
 
-/* ============================================
-   FEATURE TITLE & DESCRIPTION
-   ============================================ */
+.titleWrapper {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
 .featureTitle {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  line-height: 1.3;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 300;
+  margin-bottom: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.titleShimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
 }
 
 .featureDescription {
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 2rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.60);
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.01em;
 }
 
-/* ============================================
-   FEATURE LINE
-   ============================================ */
 .featureLine {
-  height: 3px;
-  border-radius: 2px;
+  height: 1px;
+  border-radius: 0;
   margin-top: auto;
+  opacity: 0.5;
 }
 
-/* ============================================
-   CORNER ORNAMENTS
-   ============================================ */
 .cornerTL,
 .cornerBR {
   position: absolute;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   border-style: solid;
-  border-width: 2px;
+  border-width: 1px;
 }
 
 .cornerTL {
-  top: 1rem;
-  left: 1rem;
+  top: 1.25rem;
+  left: 1.25rem;
   border-right: none;
   border-bottom: none;
-  border-radius: 4px 0 0 0;
+  border-radius: 0;
 }
 
 .cornerBR {
-  bottom: 1rem;
-  right: 1rem;
+  bottom: 1.25rem;
+  right: 1.25rem;
   border-left: none;
   border-top: none;
-  border-radius: 0 0 4px 0;
+  border-radius: 0;
 }
 
-/* ============================================
-   MESH GRADIENT OVERLAY
-   ============================================ */
 .meshGradient {
   position: absolute;
   inset: 0;
   pointer-events: none;
   mix-blend-mode: overlay;
-  opacity: 0.4;
-  display: none; /* Hide mesh gradient for pure black */
+  opacity: 0.2;
+  display: block;
 }
 
-/* ============================================
-   BACKGROUND ELEMENTS
-   ============================================ */
 .backgroundElements {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  display: none; /* Hide all background decorative elements */
+  display: block;
 }
 
 .orb1,
@@ -360,201 +396,117 @@
 .orb3 {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(120px);
   pointer-events: none;
-  display: none; /* Hide the orbs to show pure black */
+  display: block;
 }
 
 .orb1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(102, 126, 234, 0.3), transparent);
-  top: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.06), transparent);
+  top: -15%;
   right: -10%;
 }
 
 .orb2 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(240, 147, 251, 0.3), transparent);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.04), transparent);
   bottom: -10%;
   left: -5%;
 }
 
 .orb3 {
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(79, 172, 254, 0.3), transparent);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.025), transparent);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
-/* ============================================
-   FLOATING SHAPES
-   ============================================ */
 .floatingShape1,
 .floatingShape2,
 .floatingShape3 {
   position: absolute;
   width: 200px;
   height: 200px;
-  opacity: 0.4;
-  display: none; /* Hide floating shapes for pure black */
+  opacity: 0.15;
+  display: block;
 }
 
-.floatingShape1 {
-  top: 15%;
-  left: 10%;
-}
+.floatingShape1 { top: 15%; left: 8%; }
+.floatingShape2 { top: 60%; right: 12%; }
+.floatingShape3 { bottom: 20%; left: 50%; transform: translateX(-50%); }
 
-.floatingShape2 {
-  top: 60%;
-  right: 15%;
-}
-
-.floatingShape3 {
-  bottom: 20%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* ============================================
-   GRID PATTERN
-   ============================================ */
 .gridPattern {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 50px 50px;
-  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 80px 80px;
   pointer-events: none;
 }
 
-/* ============================================
-   LOADING ANIMATION
-   ============================================ */
 @keyframes pulse {
-  0%, 100% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
 }
 
 .lottieContainer .loading {
-  animation: pulse 1.5s ease-in-out infinite;
+  animation: pulse 1.8s ease-in-out infinite;
 }
 
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-
-/* Tablets */
-@media (max-width: 768px) {
-  .features {
-    padding: 5rem 0;
-  }
-
+@media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
-
   .featureCard {
-    padding: 2.5rem 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
-
-  .lottieContainer {
-    width: 200px;  /* Medium square for tablets */
-    height: 200px;
-  }
-  
-  .iconBackground {
-    width: 220px;  /* Medium square for tablets */
-    height: 220px;
-  }
-
-  .title {
-    font-size: 2.5rem;
-  }
-
-  .subtitle {
-    font-size: 1rem;
+  .featureCard:last-child {
+    border-bottom: none;
   }
 }
 
-/* Mobile */
+@media (max-width: 768px) {
+  .features        { padding: 6rem 0 8rem; }
+  .container       { padding: 0 1.5rem; }
+  .header          { margin-bottom: 5rem; }
+  .title           { font-size: clamp(2.8rem, 10vw, 4rem); }
+  .lottieContainer { width: 200px; height: 200px; }
+  .iconBackground  { width: 220px; height: 220px; }
+  .featureCard     { padding: 2.5rem 1.75rem; }
+  .featureTitle    { font-size: 1.75rem; }
+}
+
 @media (max-width: 480px) {
-  .features {
-    padding: 4rem 0;
-  }
-
-  .container {
-    padding: 0 1rem;
-  }
-
-  .featureCard {
-    padding: 2rem 1.25rem;
-  }
-
-  .lottieContainer {
-    width: 160px;  /* Smaller square for mobile */
-    height: 160px;
-  }
-  
-  .iconBackground {
-    width: 180px;  /* Smaller square for mobile */
-    height: 180px;
-  }
-
-  .title {
-    font-size: 2rem;
-  }
-
-  .featureTitle {
-    font-size: 1.25rem;
-  }
-
-  .featureDescription {
-    font-size: 0.9rem;
-  }
+  .features           { padding: 4rem 0 6rem; }
+  .container          { padding: 0 1.25rem; }
+  .lottieContainer    { width: 160px; height: 160px; }
+  .iconBackground     { width: 180px; height: 180px; }
+  .title              { font-size: 2.4rem; }
+  .featureTitle       { font-size: 1.5rem; }
+  .featureDescription { font-size: 0.95rem; }
 }
 
-/* ============================================
-   HOVER STATES & INTERACTIONS
-   ============================================ */
 @media (hover: hover) {
   .featureCard:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    background: rgba(201, 168, 76, 0.03);
   }
 }
 
-/* ============================================
-   ACCESSIBILITY
-   ============================================ */
 @media (prefers-reduced-motion: reduce) {
   .particle,
-  .orb1,
-  .orb2,
-  .orb3,
-  .floatingShape1,
-  .floatingShape2,
-  .floatingShape3 {
+  .orb1, .orb2, .orb3,
+  .floatingShape1, .floatingShape2, .floatingShape3 {
     animation: none !important;
   }
-  
-  .featureCard {
-    transition: none;
-  }
+  .featureCard { transition: none; }
+  .shimmerEffect { animation: none !important; }
+  .pulsingRing { animation: none !important; }
 }
-
-/* ============================================
-   DARK MODE SUPPORT (if needed)
-   ============================================ */
-/* Removed light mode - keeping dark theme only */

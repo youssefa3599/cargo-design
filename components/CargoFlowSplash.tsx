@@ -98,6 +98,8 @@ function OrbitingPlanet({
       for (let x = 0; x < size; x++) {
         const i = (y * size + x) * 4;
         
+     
+        
         const noise1 = Math.sin(x * 0.05) * Math.cos(y * 0.05);
         const noise2 = Math.sin(x * 0.1) * Math.cos(y * 0.1) * 0.5;
         const noise3 = Math.random() * 0.3;

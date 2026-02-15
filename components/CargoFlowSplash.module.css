@@ -62,7 +62,8 @@
   position: relative;
   z-index: 10;
   text-align: center;
-  max-width: 1200px;
+  max-width: 1400px;
+  width: 100%;
   padding: 2rem;
   opacity: 0;
   transform: scale(0.9);
@@ -79,8 +80,10 @@
    ======================================== */
 .titleWrapper {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
   perspective: 2000px;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 /* ===== REPLACE .title BLOCK ===== */
@@ -93,6 +96,7 @@
   text-transform: uppercase;
   position: relative;
   z-index: 3;
+  white-space: nowrap;
   
   /* CRITICAL: REMOVED text-shadow (CAUSES BLACK EDGES) */
   text-rendering: optimizeLegibility;
@@ -114,38 +118,6 @@
   animation: gradientFlow 8s ease infinite;
 }
 
-/* ===== REPLACE .subtitle BLOCK (NOW IDENTICAL TO .title) ===== */
-.subtitle {
-  font-family: 'Audiowide', cursive;
-  font-size: clamp(4rem, 12vw, 11rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  position: relative;
-  z-index: 3;
-  
-  /* CRITICAL: REMOVED text-shadow (CAUSES BLACK EDGES) */
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.15);
-  
-  /* IDENTICAL GRADIENT TO .title */
-  background: linear-gradient(135deg, 
-    #60a5fa 0%, 
-    #a78bfa 25%, 
-    #ec4899 50%, 
-    #f59e0b 75%, 
-    #60a5fa 100%);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  
-  /* REMOVED subtitleFloat - MATCHES .title EXACTLY */
-  animation: gradientFlow 8s ease infinite;
-}
 .titleGlow {
   position: absolute;
   top: 0;
@@ -157,6 +129,7 @@
   line-height: 0.9;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
   background: linear-gradient(45deg, #60a5fa, #a78bfa, #ec4899, #f59e0b, #60a5fa);
   background-size: 400% 400%;
   -webkit-background-clip: text;
@@ -175,6 +148,8 @@
   position: relative;
   margin-bottom: 3rem;
   perspective: 2000px;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .subtitle {
@@ -186,6 +161,7 @@
   text-transform: uppercase;
   position: relative;
   z-index: 3;
+  white-space: nowrap;
   
   /* CRITICAL TEXT CLARITY FIXES */
   text-rendering: optimizeLegibility;
@@ -221,6 +197,7 @@
   line-height: 0.9;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+  white-space: nowrap;
   background: linear-gradient(45deg, #60a5fa, #a78bfa, #ec4899, #f59e0b, #60a5fa);
   background-size: 400% 400%;
   -webkit-background-clip: text;
@@ -422,6 +399,12 @@
 /* ========================================
    RESPONSIVE
    ======================================== */
+@media (max-width: 1200px) {
+  .content {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   .content {
     padding: 1rem;
@@ -429,14 +412,44 @@
   
   .title {
     letter-spacing: 0.08em;
+    font-size: clamp(3rem, 12vw, 8rem);
+  }
+  
+  .titleGlow {
+    font-size: clamp(3rem, 12vw, 8rem);
   }
   
   .subtitle {
     letter-spacing: 0.1em;
+    font-size: clamp(2.5rem, 10vw, 6rem);
+  }
+  
+  .subtitleGlow {
+    font-size: clamp(2.5rem, 10vw, 6rem);
   }
   
   .tagline {
     letter-spacing: 0.3em;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(2rem, 10vw, 5rem);
+    letter-spacing: 0.05em;
+  }
+  
+  .titleGlow {
+    font-size: clamp(2rem, 10vw, 5rem);
+  }
+  
+  .subtitle {
+    font-size: clamp(1.8rem, 8vw, 4rem);
+    letter-spacing: 0.08em;
+  }
+  
+  .subtitleGlow {
+    font-size: clamp(1.8rem, 8vw, 4rem);
   }
 }
 
@@ -447,10 +460,10 @@
 To change fonts:
 1. Uncomment your chosen font import at the top
 2. Change 'Audiowide' to your font name in:
-   - .title (line 66)
-   - .titleGlow (line 88)
-   - .subtitle (line 117)
-   - .subtitleGlow (line 141)
+   - .title (line 95)
+   - .titleGlow (line 122)
+   - .subtitle (line 153)
+   - .subtitleGlow (line 178)
 
 FONT OPTIONS:
 - Audiowide: Cyber/tech, modern, clean

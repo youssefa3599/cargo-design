@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useInView, Variants } from 'framer-motion';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import styles from './FeaturesSection.module.css';
@@ -11,7 +11,7 @@ interface Feature {
   description: string;
   gradient: string;
   particleColor: string;
-  lottieUrl: string; // Direct URL to Lottie JSON
+  lottieUrl: string;
 }
 
 const features: Feature[] = [
@@ -19,45 +19,29 @@ const features: Feature[] = [
     number: "01",
     title: "Real-Time GPS Tracking",
     description: "Monitor your shipments with pinpoint accuracy. Our advanced GPS technology provides live updates on cargo location, estimated arrival times, and route optimization.",
-    gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-    particleColor: "#667eea",
-    
-    // 🎯 GPS/TRACKING ANIMATION:
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    lottieUrl: "https://lottie.host/f65f63fe-975c-4052-8701-d617bdd797d1/AVjqSUUkTk.lottie"
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    
+    gradient: "linear-gradient(135deg, #06B6D4 0%, #22D3EE 100%)",
+    particleColor: "#06B6D4",
+    lottieUrl: "https://lottie.host/f65f63fe-975c-4052-8701-d617bdd797d1/AVjqSUUkTk.lottie",
   },
   {
     number: "02",
     title: "Automated Notifications",
     description: "Stay informed at every milestone. Receive instant alerts for departure, customs clearance, transit checkpoints, and delivery confirmation via SMS, email, or app.",
-    gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-    particleColor: "#f093fb",
-    
-    // 🔔 PASTE YOUR NOTIFICATION/BELL ANIMATION URL HERE:
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    lottieUrl: "https://assets5.lottiefiles.com/packages/lf20_ysas4vcp.json"
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    
+    gradient: "linear-gradient(135deg, #EAB308 0%, #FACC15 100%)",
+    particleColor: "#EAB308",
+    lottieUrl: "https://assets5.lottiefiles.com/packages/lf20_ysas4vcp.json",
   },
   {
     number: "03",
     title: "Analytics Dashboard",
     description: "Make data-driven decisions with comprehensive insights. Track performance metrics, identify bottlenecks, and optimize your supply chain efficiency.",
-    gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-    particleColor: "#4facfe",
-    
-    // 📊 PASTE YOUR ANALYTICS/CHART ANIMATION URL HERE:
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    lottieUrl: "https://assets9.lottiefiles.com/packages/lf20_qp1q7mct.json"
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    
-  }
+    gradient: "linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)",
+    particleColor: "#3B82F6",
+    lottieUrl: "https://assets9.lottiefiles.com/packages/lf20_qp1q7mct.json",
+  },
 ];
 
-// Lottie Animation Component - Supports both .json and .lottie files
-function LottieAnimation({ url, className }: { url: string; className?: string }) {
+function LottieAnimation({ url, className, onAnimating }: { url: string; className?: string; onAnimating?: (isAnimating: boolean) => void }) {
   const [dotLottie, setDotLottie] = useState<any>(null);
 
   const dotLottieRefCallback = (dotLottieInstance: any) => {
@@ -65,136 +49,102 @@ function LottieAnimation({ url, className }: { url: string; className?: string }
   };
 
   const handleMouseEnter = () => {
-    if (dotLottie) {
-      dotLottie.setSpeed(1.2);
+    if (dotLottie) { 
+      dotLottie.setSpeed(1.2); 
       dotLottie.play();
+      onAnimating?.(true);
     }
   };
 
   const handleMouseLeave = () => {
-    if (dotLottie) {
-      dotLottie.pause();
+    if (dotLottie) { 
+      dotLottie.pause(); 
       dotLottie.setSpeed(1);
+      onAnimating?.(false);
     }
   };
 
   return (
-    <div 
-      className={className}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      <DotLottieReact
-        src={url}
-        loop
-        autoplay={false}
-        dotLottieRefCallback={dotLottieRefCallback}
-      />
+    <div className={className} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+      <DotLottieReact src={url} loop autoplay={false} dotLottieRefCallback={dotLottieRefCallback} />
     </div>
   );
 }
 
-// Magnetic mouse follow effect
 const useMagneticEffect = () => {
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>, ref: React.RefObject<HTMLDivElement>) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    
     ref.current.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
   };
-
   const handleMouseLeave = (ref: React.RefObject<HTMLDivElement>) => {
     if (!ref.current) return;
     ref.current.style.transform = 'translate(0, 0)';
   };
-
   return { handleMouseMove, handleMouseLeave };
 };
 
-// Staggered container animation - Fixed with proper Variants type
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2
-    }
-  }
+  visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
 };
 
-// Card entrance animation with 3D transforms - Fixed with proper type
 const cardVariants: Variants = {
-  hidden: { 
-    opacity: 0, 
-    y: 100,
-    rotateX: -25,
-    scale: 0.85
-  },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    rotateX: 0,
-    scale: 1,
-    transition: {
-      type: "spring" as const,
-      stiffness: 80,
-      damping: 20,
-      mass: 1.2
-    }
-  }
+  hidden:  { opacity: 0, y: 100, rotateX: -25, scale: 0.85 },
+  visible: { opacity: 1, y: 0, rotateX: 0, scale: 1, transition: { type: "spring" as const, stiffness: 80, damping: 20, mass: 1.2 } },
 };
 
-interface FeatureCardProps {
-  feature: Feature;
+interface FeatureCardProps { 
+  feature: Feature; 
   index: number;
 }
 
 function FeatureCard({ feature, index }: FeatureCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const iconRef = useRef<HTMLDivElement>(null);
+  const [isShining, setIsShining] = useState(false);
   const { handleMouseMove, handleMouseLeave } = useMagneticEffect();
-  
+
   return (
     <motion.div
       ref={cardRef}
       variants={cardVariants}
-      className={styles.featureCard}
+      className={`${styles.featureCard} ${isShining ? styles.cardShining : ''}`}
+      data-color={index === 0 ? 'turquoise' : index === 1 ? 'yellow' : 'blue'}
       onMouseMove={(e) => handleMouseMove(e, cardRef)}
       onMouseLeave={() => handleMouseLeave(cardRef)}
-      whileHover={{ 
-        y: -20,
-        transition: { duration: 0.4, ease: [0.23, 1, 0.32, 1] }
-      }}
-      style={{
-        perspective: "1500px",
-        transformStyle: "preserve-3d"
-      }}
+      whileHover={{ y: -20, transition: { duration: 0.4, ease: [0.23, 1, 0.32, 1] } }}
+      style={{ perspective: '1500px', transformStyle: 'preserve-3d' }}
     >
-      {/* Animated gradient border */}
-      <motion.div 
+      {/* Gold top-edge reveal on hover */}
+      <motion.div
         className={styles.gradientBorder}
-        style={{ background: feature.gradient }}
-        initial={{ opacity: 0, rotate: 0 }}
-        whileHover={{ 
-          opacity: 1,
-          rotate: 180,
-          transition: { duration: 0.8, ease: "easeInOut" }
-        }}
+        style={{ background: `linear-gradient(90deg, transparent, ${feature.particleColor}, transparent)` }}
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 1, transition: { duration: 0.6, ease: 'easeInOut' } }}
+        animate={isShining ? { opacity: 1 } : { opacity: 0 }}
       />
-      
-      {/* Holographic shimmer effect */}
-      <motion.div 
+
+      {/* Shimmer - enhanced when Lottie plays */}
+      <motion.div
         className={styles.shimmerEffect}
-        initial={{ x: '-100%' }}
-        whileHover={{ 
-          x: '200%',
-          transition: { duration: 1.2, ease: "easeInOut" }
+        style={{ 
+          background: `linear-gradient(90deg, transparent, ${feature.particleColor}40, transparent)` 
         }}
+        initial={{ x: '-100%' }}
+        whileHover={{ x: '200%', transition: { duration: 1.2, ease: 'easeInOut' } }}
+        animate={isShining ? {
+          x: ['100%', '200%'],
+          transition: {
+            duration: 2,
+            repeat: Infinity,
+            ease: 'easeInOut'
+          }
+        } : {}}
       />
-      
+
       {/* Floating particles */}
       <div className={styles.particles}>
         {[...Array(6)].map((_, i) => (
@@ -205,136 +155,195 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
             animate={{
               y: [0, -80, 0],
               x: [0, Math.random() * 40 - 20, 0],
-              opacity: [0, 0.8, 0],
-              scale: [0, 1, 0]
+              opacity: isShining ? [0, 1, 0] : [0, 0.8, 0],
+              scale: isShining ? [0, 1.5, 0] : [0, 1, 0],
             }}
             transition={{
               duration: 3 + Math.random() * 2,
               repeat: Infinity,
               delay: i * 0.3,
-              ease: "easeInOut"
+              ease: 'easeInOut',
             }}
           />
         ))}
       </div>
-      
-      {/* Glow sphere background */}
-      <motion.div 
+
+      {/* Glow sphere - enhanced when playing */}
+      <motion.div
         className={styles.glowSphere}
-        style={{ background: `radial-gradient(circle, ${feature.particleColor}40, transparent 70%)` }}
+        style={{ background: `radial-gradient(circle, ${feature.particleColor}30, transparent 70%)` }}
         initial={{ scale: 0, opacity: 0 }}
-        whileHover={{ 
-          scale: 1.5, 
-          opacity: 1,
-          transition: { duration: 0.6 }
-        }}
+        whileHover={{ scale: 1.5, opacity: 1, transition: { duration: 0.6 } }}
+        animate={isShining ? { 
+          scale: [1.2, 1.8, 1.2],
+          opacity: [0.3, 0.6, 0.3],
+          transition: {
+            duration: 2,
+            repeat: Infinity,
+            ease: 'easeInOut'
+          }
+        } : {}}
       />
-      
-      {/* Square Lottie Animation (NO circular background) */}
-      <motion.div 
-        ref={iconRef}
-        className={styles.iconWrapper}
-        whileHover={{ 
-          scale: 1.1,
-          rotateY: 10,
-          transition: { duration: 0.4 }
-        }}
-      >
-        {/* Direct Lottie Animation - Square container */}
-        <motion.div 
-          className={styles.iconBackground}
+
+      {/* Pulsing glow ring when Lottie plays */}
+      {isShining && (
+        <motion.div
+          className={styles.pulsingRing}
+          style={{ 
+            border: `2px solid ${feature.particleColor}`,
+          }}
           animate={{
-            boxShadow: [
-              `0 0 30px ${feature.particleColor}40`,
-              `0 0 50px ${feature.particleColor}60`,
-              `0 0 30px ${feature.particleColor}40`
-            ]
+            scale: [1, 1.05, 1],
+            opacity: [0.3, 0.6, 0.3],
           }}
           transition={{
             duration: 2,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: 'easeInOut',
+            delay: index * 0.2
           }}
+        />
+      )}
+
+      {/* Lottie */}
+      <motion.div
+        ref={iconRef}
+        className={styles.iconWrapper}
+        whileHover={{ scale: 1.1, rotateY: 10, transition: { duration: 0.4 } }}
+        animate={isShining ? {
+          scale: [1, 1.05, 1],
+          transition: {
+            duration: 2,
+            repeat: Infinity,
+            ease: 'easeInOut',
+            delay: index * 0.15
+          }
+        } : {}}
+      >
+        <motion.div
+          className={styles.iconBackground}
+          style={{ 
+            border: `1px solid ${feature.particleColor}20`,
+            background: `${feature.particleColor}05`
+          }}
+          animate={{
+            boxShadow: isShining 
+              ? [
+                  `0 0 30px ${feature.particleColor}40`,
+                  `0 0 60px ${feature.particleColor}60`,
+                  `0 0 30px ${feature.particleColor}40`,
+                ]
+              : [
+                  `0 0 30px ${feature.particleColor}25`,
+                  `0 0 50px ${feature.particleColor}40`,
+                  `0 0 30px ${feature.particleColor}25`,
+                ],
+          }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          {/* Lottie Animation */}
           <LottieAnimation 
-            url={feature.lottieUrl}
+            url={feature.lottieUrl} 
             className={styles.lottieContainer}
+            onAnimating={setIsShining}
           />
         </motion.div>
       </motion.div>
-      
-      {/* Feature number with animated underline */}
+
+      {/* Feature number */}
       <div className={styles.numberWrapper}>
         <motion.div 
           className={styles.featureNumber}
-          style={{ background: feature.gradient }}
-          whileHover={{ scale: 1.1 }}
+          style={{ color: feature.particleColor }}
+          whileHover={{ scale: 1.08 }}
         >
           {feature.number}
         </motion.div>
-        <motion.div 
+        <motion.div
           className={styles.numberUnderline}
-          style={{ background: feature.gradient }}
+          style={{ background: feature.particleColor }}
           initial={{ width: 0 }}
           whileHover={{ width: '100%' }}
+          animate={isShining ? { width: '100%' } : { width: 0 }}
           transition={{ duration: 0.4 }}
         />
       </div>
-      
-      {/* Title with gradient text */}
-      <motion.h3 
-        className={styles.featureTitle}
-        style={{ 
-          background: feature.gradient,
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text'
-        }}
-        whileHover={{ scale: 1.02 }}
-      >
-        {feature.title}
-      </motion.h3>
-      
-      <motion.p 
+
+      {/* Title with color gradient and shimmer */}
+      <div className={styles.titleWrapper}>
+        <motion.h3
+          className={styles.featureTitle}
+          style={{
+            background: feature.gradient,
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            color: 'transparent',
+          }}
+          whileHover={{ scale: 1.01 }}
+        >
+          {feature.title}
+        </motion.h3>
+        {isShining && (
+          <motion.div
+            className={styles.titleShimmer}
+            style={{
+              background: `linear-gradient(90deg, transparent, ${feature.particleColor}80, transparent)`,
+            }}
+            animate={{
+              x: ['-100%', '200%'],
+            }}
+            transition={{
+              duration: 1.5,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+          />
+        )}
+      </div>
+
+      <motion.p
         className={styles.featureDescription}
-        initial={{ opacity: 0.8 }}
+        initial={{ opacity: 0.75 }}
         whileHover={{ opacity: 1 }}
+        animate={isShining ? { opacity: 1 } : { opacity: 0.75 }}
       >
         {feature.description}
       </motion.p>
-      
-      {/* Animated feature line */}
-      <motion.div 
+
+      {/* Feature line */}
+      <motion.div
         className={styles.featureLine}
-        style={{ background: feature.gradient }}
-        initial={{ scaleX: 0.3 }}
+        style={{ background: `linear-gradient(90deg, ${feature.particleColor}, transparent)` }}
+        initial={{ scaleX: 0.2 }}
         whileHover={{ scaleX: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        animate={isShining ? { scaleX: 1 } : { scaleX: 0.2 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
       />
-      
+
       {/* Corner ornaments */}
       <motion.div 
         className={styles.cornerTL}
         style={{ borderColor: feature.particleColor }}
-        initial={{ opacity: 0, scale: 0 }}
-        whileHover={{ opacity: 0.6, scale: 1 }}
-        transition={{ duration: 0.3 }}
+        initial={{ opacity: 0, scale: 0 }} 
+        whileHover={{ opacity: 0.7, scale: 1 }} 
+        animate={isShining ? { opacity: 0.7, scale: 1 } : { opacity: 0, scale: 0 }}
+        transition={{ duration: 0.3 }} 
       />
       <motion.div 
         className={styles.cornerBR}
         style={{ borderColor: feature.particleColor }}
-        initial={{ opacity: 0, scale: 0 }}
-        whileHover={{ opacity: 0.6, scale: 1 }}
-        transition={{ duration: 0.3, delay: 0.1 }}
+        initial={{ opacity: 0, scale: 0 }} 
+        whileHover={{ opacity: 0.7, scale: 1 }} 
+        animate={isShining ? { opacity: 0.7, scale: 1 } : { opacity: 0, scale: 0 }}
+        transition={{ duration: 0.3, delay: 0.1 }} 
       />
-      
-      {/* Mesh gradient overlay */}
-      <div 
+
+      {/* Mesh gradient */}
+      <div
         className={styles.meshGradient}
-        style={{ 
-          background: `radial-gradient(at 20% 30%, ${feature.particleColor}15, transparent 50%),
-                       radial-gradient(at 80% 70%, ${feature.particleColor}10, transparent 50%)`
+        style={{
+          background: `radial-gradient(at 20% 30%, ${feature.particleColor}10, transparent 50%),
+                       radial-gradient(at 80% 70%, ${feature.particleColor}08, transparent 50%)`,
         }}
       />
     </motion.div>
@@ -343,119 +352,77 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
 
 export default function FeaturesSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-150px" });
-  
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"]
-  });
-  
-  const y1 = useTransform(scrollYProgress, [0, 1], ["30%", "-30%"]);
-  const y2 = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
-  const y3 = useTransform(scrollYProgress, [0, 1], ["10%", "-10%"]);
+  const isInView = useInView(sectionRef, { once: true, margin: '-150px' });
+
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+
+  const y1     = useTransform(scrollYProgress, [0, 1], ['30%', '-30%']);
+  const y2     = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
+  const y3     = useTransform(scrollYProgress, [0, 1], ['10%', '-10%']);
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1, 0.8]);
+  const scale  = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1, 0.8]);
 
   return (
     <section ref={sectionRef} className={styles.features}>
-      {/* Background elements */}
+
       <div className={styles.backgroundElements}>
-        <motion.div 
-          className={styles.orb1}
-          style={{ y: y1, scale }}
-          animate={{ opacity: [0.3, 0.6, 0.3] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className={styles.orb2}
-          style={{ y: y2 }}
-          animate={{ opacity: [0.2, 0.5, 0.2] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className={styles.orb3}
-          style={{ y: y3 }}
-          animate={{ opacity: [0.15, 0.4, 0.15] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        {/* Floating shapes */}
+        <motion.div className={styles.orb1} style={{ y: y1, scale }} animate={{ opacity: [0.4, 0.8, 0.4] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} />
+        <motion.div className={styles.orb2} style={{ y: y2 }} animate={{ opacity: [0.3, 0.6, 0.3] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }} />
+        <motion.div className={styles.orb3} style={{ y: y3 }} animate={{ opacity: [0.2, 0.5, 0.2] }} transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }} />
         <motion.div className={styles.floatingShape1} style={{ y: y1, rotate }}>
           <svg viewBox="0 0 200 200" fill="none">
-            <circle cx="100" cy="100" r="90" stroke="url(#grad1)" strokeWidth="3" opacity="0.4"/>
-            <circle cx="100" cy="100" r="60" stroke="url(#grad1)" strokeWidth="2" opacity="0.3"/>
+            <circle cx="100" cy="100" r="90" stroke="url(#goldGrad)" strokeWidth="1" opacity="0.5" />
+            <circle cx="100" cy="100" r="55" stroke="url(#goldGrad)" strokeWidth="0.5" opacity="0.3" />
             <defs>
-              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#667eea" />
-                <stop offset="100%" stopColor="#764ba2" />
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stopColor="#C9A84C" />
+                <stop offset="100%" stopColor="#E2C97E" />
               </linearGradient>
             </defs>
           </svg>
         </motion.div>
-        
         <div className={styles.gridPattern} />
       </div>
-      
+
       <div className={styles.container}>
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 80 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
           className={styles.header}
         >
-          <motion.div 
-            className={styles.badge}
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <motion.span 
-              className={styles.badgeDot}
-              animate={{
-                scale: [1, 1.3, 1],
-                opacity: [0.8, 1, 0.8]
-              }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <span className={styles.badgeText}>POWERFUL FEATURES</span>
+          <motion.div className={styles.badge} initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.9, delay: 0.2 }}>
+            <motion.span className={styles.badgeDot} animate={{ scale: [1, 1.4, 1], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }} />
+            <span className={styles.badgeText}>Powerful Features</span>
+            <motion.span className={styles.badgeDot} animate={{ scale: [1, 1.4, 1], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }} />
+            <span className={styles.badgeText}>CargoFlow</span>
+            <motion.span className={styles.badgeDot} animate={{ scale: [1, 1.4, 1], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }} />
+            <span className={styles.badgeText}>Logistics</span>
           </motion.div>
-          
+
           <h2 className={styles.title}>
-            <motion.span
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              Why Choose{" "}
+            <motion.span initial={{ opacity: 0, y: 40 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.4 }}>
+              Why Choose{' '}
             </motion.span>
-            <motion.span 
-              className={styles.titleAccent}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
+            <motion.span className={styles.titleAccent} initial={{ opacity: 0, y: 40 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.55 }}>
               CargoFlow
             </motion.span>
           </h2>
-          
-          <motion.p 
-            className={styles.subtitle}
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            Cutting-edge technology meets logistics expertise
+
+          <motion.p className={styles.subtitle} initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.7 }}>
+            Cutting-edge technology meets logistics expertise. Hover over features to see them come alive.
           </motion.p>
+
+          <motion.div
+            className={styles.decorativeLine}
+            initial={{ scaleY: 0, opacity: 0 }}
+            animate={isInView ? { scaleY: 1, opacity: 1 } : {}}
+            transition={{ duration: 1, delay: 0.9, ease: 'easeOut' }}
+            style={{ transformOrigin: 'top' }}
+          />
         </motion.div>
-        
-        {/* Feature cards grid */}
-        <motion.div 
-          className={styles.grid}
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        >
+
+        <motion.div className={styles.grid} variants={containerVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}>
           {features.map((feature, index) => (
             <FeatureCard key={index} feature={feature} index={index} />
           ))}

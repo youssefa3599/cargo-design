@@ -6,8 +6,8 @@ import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import * as THREE from 'three';
 import styles from './CargoFlowSplash.module.css';
 
-// Enhanced Star Field
-function StarField({ count = 5000 }: { count?: number }) {
+// ⚡ OPTIMIZED: Reduced from 5000 to 1500 particles (70% reduction)
+function StarField({ count = 1500 }: { count?: number }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
 
@@ -61,7 +61,7 @@ function StarField({ count = 5000 }: { count?: number }) {
   );
 }
 
-// Orbiting Planet (NOT affected by mouse)
+// ⚡ OPTIMIZED: Reduced sphere segments from 64 to 32 (75% fewer polygons)
 function OrbitingPlanet({
   orbitRadius,
   orbitSpeed,
@@ -82,9 +82,9 @@ function OrbitingPlanet({
   const groupRef = useRef<THREE.Group>(null);
   const planetRef = useRef<THREE.Mesh>(null);
 
-  // Create planet texture
+  // ⚡ OPTIMIZED: Reduced texture size from 512 to 256 (4x less memory)
   const planetTexture = useMemo(() => {
-    const size = 512;
+    const size = 256;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -97,8 +97,6 @@ function OrbitingPlanet({
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
         const i = (y * size + x) * 4;
-        
-     
         
         const noise1 = Math.sin(x * 0.05) * Math.cos(y * 0.05);
         const noise2 = Math.sin(x * 0.1) * Math.cos(y * 0.1) * 0.5;
@@ -141,7 +139,8 @@ function OrbitingPlanet({
   return (
     <group ref={groupRef}>
       <mesh ref={planetRef}>
-        <sphereGeometry args={[planetSize, 64, 64]} />
+        {/* ⚡ OPTIMIZED: Reduced from 64 to 32 segments */}
+        <sphereGeometry args={[planetSize, 32, 32]} />
         <meshStandardMaterial
           map={planetTexture}
           roughness={0.6}
@@ -153,7 +152,8 @@ function OrbitingPlanet({
 
       {/* Atmosphere */}
       <mesh scale={1.15}>
-        <sphereGeometry args={[planetSize, 32, 32]} />
+        {/* ⚡ OPTIMIZED: Reduced from 32 to 16 segments */}
+        <sphereGeometry args={[planetSize, 16, 16]} />
         <meshBasicMaterial
           color={planetColor}
           transparent
@@ -166,7 +166,8 @@ function OrbitingPlanet({
       {hasRings && (
         <>
           <mesh rotation={[Math.PI / 2.2, 0, 0]}>
-            <ringGeometry args={[planetSize * 1.4, planetSize * 1.8, 64]} />
+            {/* ⚡ OPTIMIZED: Reduced from 64 to 32 segments */}
+            <ringGeometry args={[planetSize * 1.4, planetSize * 1.8, 32]} />
             <meshBasicMaterial
               color={ringColor}
               transparent
@@ -175,7 +176,8 @@ function OrbitingPlanet({
             />
           </mesh>
           <mesh rotation={[Math.PI / 2.2, 0, 0]}>
-            <ringGeometry args={[planetSize * 1.9, planetSize * 2.1, 64]} />
+            {/* ⚡ OPTIMIZED: Reduced from 64 to 32 segments */}
+            <ringGeometry args={[planetSize * 1.9, planetSize * 2.1, 32]} />
             <meshBasicMaterial
               color={new THREE.Color(ringColor).offsetHSL(0.1, 0, 0)}
               transparent
@@ -189,7 +191,7 @@ function OrbitingPlanet({
   );
 }
 
-// Premium Quality Hero Planet (ONLY this one affected by mouse)
+// ⚡ OPTIMIZED: Hero Planet - reduced quality for better performance
 function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
   const planetRef = useRef<THREE.Group>(null);
   const planetMeshRef = useRef<THREE.Mesh>(null);
@@ -201,9 +203,9 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
   // Smooth mouse position with lerp
   const smoothMousePos = useRef({ x: 0, y: 0 });
 
-  // Create high-quality planet texture (1024x1024)
+  // ⚡ OPTIMIZED: Reduced texture size from 1024 to 512 (4x less memory)
   const planetTexture = useMemo(() => {
-    const size = 1024;
+    const size = 512;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -241,9 +243,9 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
     return texture;
   }, []);
 
-  // Create clouds texture
+  // ⚡ OPTIMIZED: Reduced clouds texture size from 1024 to 512
   const cloudsTexture = useMemo(() => {
-    const size = 1024;
+    const size = 512;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -320,7 +322,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
     <group ref={planetRef} position={[0, 0, -8]}>
       {/* Main Planet */}
       <mesh ref={planetMeshRef}>
-        <sphereGeometry args={[6, 128, 128]} />
+        {/* ⚡ OPTIMIZED: Reduced from 128 to 64 segments (75% fewer polygons) */}
+        <sphereGeometry args={[6, 64, 64]} />
         <meshStandardMaterial
           map={planetTexture}
           roughness={0.55}
@@ -332,7 +335,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Clouds Layer */}
       <mesh ref={cloudsRef} scale={1.01}>
-        <sphereGeometry args={[6, 64, 64]} />
+        {/* ⚡ OPTIMIZED: Reduced from 64 to 32 segments */}
+        <sphereGeometry args={[6, 32, 32]} />
         <meshStandardMaterial
           map={cloudsTexture}
           transparent
@@ -344,7 +348,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Atmosphere Glow */}
       <mesh ref={atmosphereRef} scale={1.15}>
-        <sphereGeometry args={[6, 64, 64]} />
+        {/* ⚡ OPTIMIZED: Reduced from 64 to 32 segments */}
+        <sphereGeometry args={[6, 32, 32]} />
         <meshBasicMaterial
           color="#60a5fa"
           transparent
@@ -355,7 +360,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Second atmosphere layer */}
       <mesh scale={1.25}>
-        <sphereGeometry args={[6, 32, 32]} />
+        {/* ⚡ OPTIMIZED: Reduced from 32 to 16 segments */}
+        <sphereGeometry args={[6, 16, 16]} />
         <meshBasicMaterial
           color="#3b82f6"
           transparent
@@ -366,7 +372,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Main Ring */}
       <mesh ref={ringRef} rotation={[Math.PI / 2.2, 0, 0]}>
-        <ringGeometry args={[8, 11, 128]} />
+        {/* ⚡ OPTIMIZED: Reduced from 128 to 64 segments */}
+        <ringGeometry args={[8, 11, 64]} />
         <meshBasicMaterial
           color="#a78bfa"
           transparent
@@ -377,7 +384,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Secondary Ring */}
       <mesh ref={ring2Ref} rotation={[Math.PI / 2.2, 0, 0]}>
-        <ringGeometry args={[11.5, 13, 128]} />
+        {/* ⚡ OPTIMIZED: Reduced from 128 to 64 segments */}
+        <ringGeometry args={[11.5, 13, 64]} />
         <meshBasicMaterial
           color="#ec4899"
           transparent
@@ -388,7 +396,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Accent Ring */}
       <mesh rotation={[Math.PI / 2.2, 0, 0]}>
-        <ringGeometry args={[13.5, 14, 128]} />
+        {/* ⚡ OPTIMIZED: Reduced from 128 to 64 segments */}
+        <ringGeometry args={[13.5, 14, 64]} />
         <meshBasicMaterial
           color="#f59e0b"
           transparent
@@ -399,7 +408,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Small moon */}
       <mesh position={[-10, 2, 2]}>
-        <sphereGeometry args={[0.8, 32, 32]} />
+        {/* ⚡ OPTIMIZED: Reduced from 32 to 16 segments */}
+        <sphereGeometry args={[0.8, 16, 16]} />
         <meshStandardMaterial
           color="#94a3b8"
           roughness={0.8}
@@ -409,7 +419,8 @@ function HeroPlanet({ mousePos }: { mousePos: { x: number; y: number } }) {
 
       {/* Second moon */}
       <mesh position={[8, -3, 3]}>
-        <sphereGeometry args={[0.5, 32, 32]} />
+        {/* ⚡ OPTIMIZED: Reduced from 32 to 16 segments */}
+        <sphereGeometry args={[0.5, 16, 16]} />
         <meshStandardMaterial
           color="#cbd5e1"
           roughness={0.7}
@@ -476,7 +487,7 @@ function OrbitingPlanetSystem() {
   );
 }
 
-// Subtle nebula clouds
+// ⚡ OPTIMIZED: Reduced nebula cloud count from 6 to 4
 function SubtleNebula() {
   const groupRef = useRef<THREE.Group>(null);
 
@@ -488,8 +499,8 @@ function SubtleNebula() {
 
   return (
     <group ref={groupRef}>
-      {[...Array(6)].map((_, i) => {
-        const angle = (i / 6) * Math.PI * 2;
+      {[...Array(4)].map((_, i) => {
+        const angle = (i / 4) * Math.PI * 2;
         const radius = 25 + Math.random() * 5;
         return (
           <mesh
@@ -531,7 +542,8 @@ function EnergyRings() {
     <group ref={ringsRef} position={[0, 0, -8]}>
       {[...Array(3)].map((_, i) => (
         <mesh key={i} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[16 + i * 2, 0.08, 16, 100]} />
+          {/* ⚡ OPTIMIZED: Reduced from 100 to 64 segments */}
+          <torusGeometry args={[16 + i * 2, 0.08, 16, 64]} />
           <meshBasicMaterial
             color={i === 0 ? '#60a5fa' : i === 1 ? '#a78bfa' : '#ec4899'}
             transparent
@@ -553,8 +565,8 @@ function Scene({ mousePos }: { mousePos: { x: number; y: number } }) {
       <pointLight position={[-25, -15, 20]} intensity={3} color="#a78bfa" />
       <pointLight position={[0, 0, 15]} intensity={2.5} color="#ec4899" />
       
-      <StarField count={5000} />
-      
+      {/* ⚡ OPTIMIZED: Reduced from 5000 to 1500 particles */}
+      <StarField count={1500} />
       
       {/* Orbiting planets - NOT affected by mouse */}
       <OrbitingPlanetSystem />
@@ -609,11 +621,12 @@ export default function CargoFlowSplash({
           <Suspense fallback={null}>
             <Scene mousePos={mousePos} />
             <EffectComposer>
+              {/* ⚡ OPTIMIZED: Reduced bloom intensity and radius slightly */}
               <Bloom
                 luminanceThreshold={0.2}
                 luminanceSmoothing={0.9}
-                intensity={3}
-                radius={0.9}
+                intensity={2.5}
+                radius={0.8}
               />
             </EffectComposer>
           </Suspense>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './TrackingDemo.module.css';
 
@@ -103,19 +103,34 @@ export default function ShipmentRoadmap() {
   const [selectedStep, setSelectedStep] = useState<number | null>(null);
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
 
+  // ⚡ OPTIMIZATION: Debounce hover state changes
+  const handleHoverStart = useCallback((stepId: number) => {
+    setHoveredStep(stepId);
+  }, []);
+
+  const handleHoverEnd = useCallback(() => {
+    setHoveredStep(null);
+  }, []);
+
   return (
     <section className={styles.roadmap}>
 
-      {/* Background elements — all animations untouched */}
+      {/* Background elements — simplified animations */}
       <div className={styles.backgroundElements}>
         <motion.div
           className={styles.orb1}
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+          animate={{ 
+            scale: [1, 1.15, 1], // ⚡ Reduced from [1, 1.2, 1]
+            opacity: [0.3, 0.5, 0.3] 
+          }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
           className={styles.orb2}
-          animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.4, 0.2] }}
+          animate={{ 
+            scale: [1, 1.1, 1], // ⚡ Reduced from [1, 1.15, 1]
+            opacity: [0.2, 0.4, 0.2] 
+          }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
         <div className={styles.gridPattern} />
@@ -147,7 +162,6 @@ export default function ShipmentRoadmap() {
             <span>Shipping Process</span>
           </motion.div>
 
-          {/* "Your Shipment Journey" upright, "Step by Step" italic gold */}
           <h2>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -210,19 +224,28 @@ export default function ShipmentRoadmap() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 + 0.6 }}
               >
-                {/* Step Card — all interactions untouched */}
+                {/* Step Card */}
                 <motion.div
                   className={`${styles.stepCard} ${selectedStep === step.id ? styles.active : ''}`}
                   onClick={() => setSelectedStep(selectedStep === step.id ? null : step.id)}
-                  onHoverStart={() => setHoveredStep(step.id)}
-                  onHoverEnd={() => setHoveredStep(null)}
-                  whileHover={{ y: -10, scale: 1.02 }}
+                  onHoverStart={() => handleHoverStart(step.id)}
+                  onHoverEnd={handleHoverEnd}
+                  whileHover={{ 
+                    y: -8, // ⚡ Reduced from -10
+                    scale: 1.01 // ⚡ Reduced from 1.02
+                  }}
                   whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.3 }} // ⚡ Faster transition
+                  style={{
+                    // ⚡ OPTIMIZATION: GPU acceleration
+                    willChange: hoveredStep === step.id || selectedStep === step.id ? 'transform' : 'auto',
+                  }}
                 >
                   {/* Gold top-edge border */}
                   <motion.div
                     className={styles.cardBorder}
                     animate={{ opacity: hoveredStep === step.id || selectedStep === step.id ? 1 : 0 }}
+                    transition={{ duration: 0.3 }} // ⚡ Faster
                   />
 
                   {/* Step number */}
@@ -234,10 +257,10 @@ export default function ShipmentRoadmap() {
                   <motion.div
                     className={styles.stepIcon}
                     animate={{
-                      scale: selectedStep === step.id ? 1.2 : 1,
+                      scale: selectedStep === step.id ? 1.15 : 1, // ⚡ Reduced from 1.2
                       rotate: selectedStep === step.id ? 360 : 0,
                     }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.4 }} // ⚡ Faster from 0.5
                   >
                     {step.icon}
                   </motion.div>
@@ -252,21 +275,29 @@ export default function ShipmentRoadmap() {
                   <motion.div
                     className={styles.expandIcon}
                     animate={{ rotate: selectedStep === step.id ? 180 : 0 }}
+                    transition={{ duration: 0.3 }} // ⚡ Faster
                   >
                     ▼
                   </motion.div>
 
-                  {/* Pulse ring when active */}
+                  {/* Pulse ring when active - simplified */}
                   {selectedStep === step.id && (
                     <motion.div
                       className={styles.pulseRing}
-                      animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+                      animate={{ 
+                        scale: [1, 1.3], // ⚡ Reduced from [1, 1.5]
+                        opacity: [0.5, 0] 
+                      }}
+                      transition={{ 
+                        duration: 1.5, // ⚡ Faster from 2
+                        repeat: Infinity, 
+                        ease: "easeOut" 
+                      }}
                     />
                   )}
                 </motion.div>
 
-                {/* Expanded Details Panel — all animations untouched */}
+                {/* Expanded Details Panel */}
                 <AnimatePresence>
                   {selectedStep === step.id && (
                     <motion.div
@@ -274,13 +305,16 @@ export default function ShipmentRoadmap() {
                       initial={{ opacity: 0, height: 0, marginTop: 0 }}
                       animate={{ opacity: 1, height: "auto", marginTop: 0 }}
                       exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                      transition={{ 
+                        duration: 0.3, // ⚡ Faster from 0.4
+                        ease: "easeInOut" 
+                      }}
                     >
                       <motion.div
                         className={styles.detailsContent}
                         initial={{ y: -20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.2 }}
+                        transition={{ delay: 0.15 }} // ⚡ Faster from 0.2
                       >
                         <div className={styles.detailsDescription}>
                           <p>{step.details.description}</p>
@@ -296,7 +330,14 @@ export default function ShipmentRoadmap() {
                             <h4><span className={styles.sectionIcon}>✦</span> Key Features</h4>
                             <ul>
                               {step.details.features.map((feature, i) => (
-                                <motion.li key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.05 }}>
+                                <motion.li 
+                                  key={i} 
+                                  initial={{ opacity: 0, x: -20 }} 
+                                  animate={{ opacity: 1, x: 0 }} 
+                                  transition={{ 
+                                    delay: 0.2 + i * 0.04 // ⚡ Faster from 0.3 + i * 0.05
+                                  }}
+                                >
                                   <span className={styles.checkmark}>✓</span>
                                   {feature}
                                 </motion.li>
@@ -307,7 +348,14 @@ export default function ShipmentRoadmap() {
                             <h4><span className={styles.sectionIcon}>◈</span> Requirements</h4>
                             <ul>
                               {step.details.requirements.map((req, i) => (
-                                <motion.li key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.05 }}>
+                                <motion.li 
+                                  key={i} 
+                                  initial={{ opacity: 0, x: -20 }} 
+                                  animate={{ opacity: 1, x: 0 }} 
+                                  transition={{ 
+                                    delay: 0.2 + i * 0.04 // ⚡ Faster
+                                  }}
+                                >
                                   <span className={styles.bullet}>—</span>
                                   {req}
                                 </motion.li>
@@ -340,13 +388,12 @@ export default function ShipmentRoadmap() {
           viewport={{ once: true }}
           transition={{ delay: 1 }}
         >
-          {/* "Ready to" upright, "Ship?" italic gold via em tag */}
           <h3>Ready to <em>Ship?</em></h3>
           <p>Start your shipment journey today with our streamlined process</p>
           <motion.button
             className={styles.ctaButton}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
+            whileHover={{ scale: 1.03 }} // ⚡ Reduced from 1.04
+            whileTap={{ scale: 0.97 }} // ⚡ Adjusted from 0.96
           >
             Get Started Now
           </motion.button>

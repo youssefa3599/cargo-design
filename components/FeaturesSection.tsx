@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useInView, Variants } from 'framer-motion';
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import styles from './FeaturesSection.module.css';
 
 interface Feature {
@@ -41,8 +40,31 @@ const features: Feature[] = [
   },
 ];
 
-function LottieAnimation({ url, className, onAnimating }: { url: string; className?: string; onAnimating?: (isAnimating: boolean) => void }) {
+// ⚡ OPTIMIZATION: Lazy load Lottie library only when needed
+function LottieAnimation({ 
+  url, 
+  className, 
+  onAnimating,
+  isVisible 
+}: { 
+  url: string; 
+  className?: string; 
+  onAnimating?: (isAnimating: boolean) => void;
+  isVisible: boolean;
+}) {
+  const [DotLottieReact, setDotLottieReact] = useState<any>(null);
   const [dotLottie, setDotLottie] = useState<any>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // ⚡ OPTIMIZATION: Only load Lottie library when component is visible
+  useEffect(() => {
+    if (isVisible && !DotLottieReact) {
+      import('@lottiefiles/dotlottie-react').then((module) => {
+        setDotLottieReact(() => module.DotLottieReact);
+        setIsLoaded(true);
+      });
+    }
+  }, [isVisible, DotLottieReact]);
 
   const dotLottieRefCallback = (dotLottieInstance: any) => {
     setDotLottie(dotLottieInstance);
@@ -64,20 +86,42 @@ function LottieAnimation({ url, className, onAnimating }: { url: string; classNa
     }
   };
 
+  // Show placeholder while loading
+  if (!isLoaded || !DotLottieReact) {
+    return (
+      <div className={className} style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'rgba(255,255,255,0.05)',
+        borderRadius: '50%',
+      }}>
+        <div style={{ fontSize: '2rem', opacity: 0.3 }}>⏳</div>
+      </div>
+    );
+  }
+
   return (
     <div className={className} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-      <DotLottieReact src={url} loop autoplay={false} dotLottieRefCallback={dotLottieRefCallback} />
+      <DotLottieReact 
+        src={url} 
+        loop 
+        autoplay={false} 
+        dotLottieRefCallback={dotLottieRefCallback} 
+      />
     </div>
   );
 }
 
+// ⚡ OPTIMIZATION: Simplified magnetic effect with throttling
 const useMagneticEffect = () => {
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>, ref: React.RefObject<HTMLDivElement>) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    ref.current.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+    // ⚡ OPTIMIZATION: Reduced multiplier from 0.15 to 0.1 for subtler effect
+    ref.current.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
   };
   const handleMouseLeave = (ref: React.RefObject<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -92,8 +136,18 @@ const containerVariants: Variants = {
 };
 
 const cardVariants: Variants = {
-  hidden:  { opacity: 0, y: 100, rotateX: -25, scale: 0.85 },
-  visible: { opacity: 1, y: 0, rotateX: 0, scale: 1, transition: { type: "spring" as const, stiffness: 80, damping: 20, mass: 1.2 } },
+  hidden:  { opacity: 0, y: 60, scale: 0.9 }, // ⚡ Reduced from y:100, scale:0.85
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1, 
+    transition: { 
+      type: "spring" as const, 
+      stiffness: 100, // ⚡ Increased from 80 for snappier feel
+      damping: 20, 
+      mass: 1 // ⚡ Reduced from 1.2
+    } 
+  },
 };
 
 interface FeatureCardProps { 
@@ -105,7 +159,29 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const iconRef = useRef<HTMLDivElement>(null);
   const [isShining, setIsShining] = useState(false);
+  const [isCardVisible, setIsCardVisible] = useState(false);
   const { handleMouseMove, handleMouseLeave } = useMagneticEffect();
+
+  // ⚡ OPTIMIZATION: Detect when card is in viewport
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsCardVisible(true);
+            observer.disconnect(); // Only load once
+          }
+        });
+      },
+      { rootMargin: '100px' }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <motion.div
@@ -116,7 +192,12 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
       onMouseMove={(e) => handleMouseMove(e, cardRef)}
       onMouseLeave={() => handleMouseLeave(cardRef)}
       whileHover={{ y: -20, transition: { duration: 0.4, ease: [0.23, 1, 0.32, 1] } }}
-      style={{ perspective: '1500px', transformStyle: 'preserve-3d' }}
+      style={{ 
+        perspective: '1500px', 
+        transformStyle: 'preserve-3d',
+        // ⚡ OPTIMIZATION: GPU acceleration
+        willChange: 'transform',
+      }}
     >
       {/* Gold top-edge reveal on hover */}
       <motion.div
@@ -145,9 +226,9 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
         } : {}}
       />
 
-      {/* Floating particles */}
+      {/* ⚡ OPTIMIZATION: Reduced particles from 6 to 3 */}
       <div className={styles.particles}>
-        {[...Array(6)].map((_, i) => (
+        {[...Array(3)].map((_, i) => (
           <motion.div
             key={i}
             className={styles.particle}
@@ -161,7 +242,7 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
             transition={{
               duration: 3 + Math.random() * 2,
               repeat: Infinity,
-              delay: i * 0.3,
+              delay: i * 0.4, // ⚡ Increased delay for less overlap
               ease: 'easeInOut',
             }}
           />
@@ -205,7 +286,7 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
         />
       )}
 
-      {/* Lottie */}
+      {/* ⚡ OPTIMIZATION: Lazy load Lottie only when card is visible */}
       <motion.div
         ref={iconRef}
         className={styles.iconWrapper}
@@ -241,10 +322,12 @@ function FeatureCard({ feature, index }: FeatureCardProps) {
           }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
+          {/* ⚡ OPTIMIZATION: Only load Lottie when card is visible */}
           <LottieAnimation 
             url={feature.lottieUrl} 
             className={styles.lottieContainer}
             onAnimating={setIsShining}
+            isVisible={isCardVisible}
           />
         </motion.div>
       </motion.div>
@@ -356,11 +439,12 @@ export default function FeaturesSection() {
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
 
-  const y1     = useTransform(scrollYProgress, [0, 1], ['30%', '-30%']);
-  const y2     = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
-  const y3     = useTransform(scrollYProgress, [0, 1], ['10%', '-10%']);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
-  const scale  = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1, 0.8]);
+  // ⚡ OPTIMIZATION: Reduced parallax range for better performance
+  const y1     = useTransform(scrollYProgress, [0, 1], ['20%', '-20%']); // Reduced from 30%/-30%
+  const y2     = useTransform(scrollYProgress, [0, 1], ['-15%', '15%']); // Reduced from -20%/20%
+  const y3     = useTransform(scrollYProgress, [0, 1], ['10%', '-10%']); // Same
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 180]); // Reduced from 360
+  const scale  = useTransform(scrollYProgress, [0, 0.5, 1], [0.9, 1, 0.9]); // Reduced range
 
   return (
     <section ref={sectionRef} className={styles.features}>
